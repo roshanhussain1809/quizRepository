@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz</title>
+</head>
+<body>
+
+<h2>Simple Quiz</h2>
+
+<div id="quiz"></div>
+<button onclick="nextQuestion()">Next</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+const quizData = [
+{
+    question: "Which language runs in a web browser?",
+    options: ["Python","Java","C","JavaScript"],
+    answer: "JavaScript"
+},
+{
+    question: "What does HTML stand for?",
+    options: ["Hyper Tool","Hyper Text Markup Language","High Text","None"],
+    answer: "Hyper Text Markup Language"
+},
+{
+    question: "Which is used for styling?",
+    options: ["HTML","CSS","Java","C++"],
+    answer: "CSS"
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+    let q = quizData[current];
+    let html = "<h3>"+q.question+"</h3>";
+
+    for(let i=0;i<q.options.length;i++){
+        html += `<input type="radio" name="q" value="${q.options[i]}"> ${q.options[i]} <br>`;
+    }
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function nextQuestion(){
+    let selected = document.querySelector('input[name="q"]:checked');
+
+    if(!selected){
+        alert("Select an answer!");
+        return;
+    }
+
+    if(selected.value === quizData[current].answer){
+        score++;
+    }
+
+    current++;
+
+    if(current < quizData.length){
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").innerHTML="";
+        document.getElementById("result").innerHTML =
+        "Quiz Finished! Score: "+score+"/"+quizData.length;
+    }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
